@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[NOM STUDIO] — Peintre décorateur haut de gamme</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<meta name="description" content="Studio de peinture décorative pour particuliers exigeants. Conseil couleur, finitions rares, exécution irréprochable." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Fraunces"', 'Georgia', 'serif'],
+          sans: ['"Inter"', '-apple-system', 'sans-serif'],
+        },
+        colors: {
+          bg: '#fbf7f4',
+          ink: '#1a0a14',
+          muted: '#6b5260',
+          rose: {
+            50: '#fdf2f8',
+            100: '#fce7f3',
+            200: '#fbcfe8',
+            400: '#f472b6',
+            500: '#ec4899',
+            600: '#db2777',
+            700: '#be185d',
+            900: '#4a0824',
+          },
+        },
+      },
+    },
+  };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { -webkit-font-smoothing: antialiased; }
+  body { font-family: 'Inter', sans-serif; background: #fbf7f4; color: #1a0a14; overflow-x: hidden; }
+  html { scroll-padding-top: 4.5rem; }
+  .font-display { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: auto; }
+  ::selection { background: #ec4899; color: white; }
+  .kicker { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #be185d; font-weight: 500; }
+  .divider { height: 1px; background: rgba(26, 10, 20, 0.1); width: 100%; }
+  .scroll-smooth { scroll-behavior: smooth; }
+
+  /* ─── Aurora Background (adapté en rose) ─── */
+  @keyframes aurora1 {
+    0%   { transform: translateX(-100px) translateY(-50px) rotate(0deg) scale(1); }
+    50%  { transform: translateX(50px) translateY(30px) rotate(180deg) scale(1.1); }
+    100% { transform: translateX(100px) translateY(-30px) rotate(360deg) scale(0.9); }
+  }
+  @keyframes aurora2 {
+    0%   { transform: translateX(80px) translateY(40px) rotate(45deg) scale(0.8); }
+    50%  { transform: translateX(-30px) translateY(-20px) rotate(225deg) scale(1.2); }
+    100% { transform: translateX(-80px) translateY(60px) rotate(405deg) scale(0.9); }
+  }
+  @keyframes aurora3 {
+    0%   { transform: translateX(-50px) translateY(20px) rotate(90deg) scale(1.1); }
+    50%  { transform: translateX(70px) translateY(-40px) rotate(270deg) scale(0.8); }
+    100% { transform: translateX(-20px) translateY(50px) rotate(450deg) scale(1.0); }
+  }
+  @keyframes aurora4 {
+    0%   { transform: translateX(30px) translateY(-20px) rotate(135deg) scale(0.9); }
+    50%  { transform: translateX(-60px) translateY(10px) rotate(315deg) scale(1.1); }
+    100% { transform: translateX(40px) translateY(-60px) rotate(495deg) scale(0.8); }
+  }
+
+  /* ─── Logos marquee (auto-scroll infini) ─── */
+  .logos-mask {
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  }
+  .logos-track {
+    display: flex;
+    gap: 4rem;
+    width: max-content;
+    animation: logos-scroll 38s linear infinite;
+  }
+  .logos-track:hover { animation-play-state: paused; }
+  @keyframes logos-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(calc(-50% - 2rem)); }
+  }
+  .logo-item {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+    letter-spacing: 0.2em;
+    font-weight: 400;
+    color: rgba(26, 10, 20, 0.55);
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.25s ease;
+  }
+  .logo-item:hover { color: #be185d; }
+  .logo-item .dot {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #be185d;
+    margin: 0 0.5rem 0.25rem 0;
+    vertical-align: middle;
+    opacity: 0.6;
+  }
+
+  /* ─── Circular Testimonials grid responsive ─── */
+  @media (min-width: 768px) {
+    .testimonial-grid {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 5rem !important;
+    }
+  }
+
+  /* ─── Sections cream qui "survolent" les sections aurora rose ─── */
+  .lift-over-aurora {
+    position: relative;
+    z-index: 2;
+    margin-top: -3rem;
+    border-top-left-radius: 2.5rem;
+    border-top-right-radius: 2.5rem;
+    box-shadow: 0 -30px 70px -20px rgba(26, 10, 20, 0.35);
+    background: #fbf7f4;
+  }
+  @media (min-width: 768px) {
+    .lift-over-aurora {
+      margin-top: -4rem;
+      border-top-left-radius: 3rem;
+      border-top-right-radius: 3rem;
+    }
+  }
+
+  /* ─── Sections cream intermédiaires : au-dessus des sticky aurora ─── */
+  .cream-scroll {
+    position: relative;
+    z-index: 2;
+    background: #fbf7f4;
+  }
+
+  /* ─── Realism card (Prestations) : blanc + bordure rose, lumière au hover ─── */
+  .realism-card-rose {
+    position: relative;
+    padding: 1.5px;
+    border-radius: 24px;
+    cursor: pointer;
+    background: #ec4899;
+    transition: background 0.5s ease, box-shadow 0.5s ease;
+    box-shadow: 0 0 0 0 transparent;
+  }
+  /* Au hover : la bordure rose se transforme en dégradé lumineux + halo tout autour */
+  .realism-card-rose:hover {
+    background: radial-gradient(circle 180px at 80% -10%, #ffffff, #ec4899 50%, #be185d);
+    box-shadow: 0 0 60px -10px rgba(236, 72, 153, 0.55), 0 0 120px -30px rgba(236, 72, 153, 0.35);
+  }
+  /* Top-right white highlight : apparaît au hover */
+  .realism-card-rose .rc-glow-tr {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 65%;
+    height: 50%;
+    border-radius: 120px;
+    box-shadow: 0 0 0 transparent;
+    transition: box-shadow 0.5s ease-out;
+    z-index: -10;
+    pointer-events: none;
+  }
+  .realism-card-rose:hover .rc-glow-tr {
+    box-shadow: 0 0 55px rgba(255, 255, 255, 0.55);
+  }
+  /* Bottom-left blob rose : glisse au hover */
+  .realism-card-rose .rc-blob-bl {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 45%;
+    border-radius: 22px;
+    opacity: 0;
+    background: radial-gradient(circle 80px at 0% 100%, #fbcfe8, rgba(236, 72, 153, 0.6), transparent);
+    box-shadow: -4px 1px 45px rgba(236, 72, 153, 0.5);
+    transition: all 0.5s ease-out;
+    pointer-events: none;
+  }
+  .realism-card-rose:hover .rc-blob-bl {
+    width: 105px;
+    opacity: 1;
+  }
+  /* Inner card BLANCHE — zoom léger au hover */
+  .realism-card-rose .rc-inner {
+    position: relative;
+    padding: 1.25rem;
+    border-radius: 22.5px;
+    color: #1a0a14;
+    background: #ffffff;
+    z-index: 10;
+    transition: transform 0.3s ease;
+    overflow: hidden;
+  }
+  .realism-card-rose:hover .rc-inner {
+    transform: scale(1.015);
+  }
+  /* Inner rose glow subtil au hover, coin bas-gauche */
+  .realism-card-rose .rc-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle 80px at 0% 100%, rgba(236, 72, 153, 0.12), transparent 60%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .realism-card-rose:hover .rc-inner::before {
+    opacity: 1;
+  }
+
+  /* ─── ButtonColorful (Kokonut UI), palette rose du site ─── */
+  .btn-colorful {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #fbf7f4;
+    background: #1a0a14;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .btn-colorful::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, #fbcfe8, #f472b6, #ec4899, #be185d);
+    opacity: 0.45;
+    filter: blur(8px);
+    transition: opacity 0.5s ease;
+    z-index: 0;
+  }
+  .btn-colorful:hover::before { opacity: 0.9; }
+  .btn-colorful:active { transform: scale(0.97); }
+  .btn-colorful > * { position: relative; z-index: 1; }
+  .btn-colorful .arrow {
+    display: inline-block;
+    width: 0.875rem;
+    height: 0.875rem;
+    transition: transform 0.2s ease;
+  }
+  .btn-colorful:hover .arrow { transform: translate(2px, -2px); }
+
+  /* Variante claire pour sections sombres (bg = clair, texte = noir) */
+  .btn-colorful-light {
+    color: #1a0a14;
+    background: #fbf7f4;
+  }
+  .btn-colorful-light::before {
+    background: linear-gradient(to right, #fbcfe8, #f472b6, #ec4899, #be185d);
+    opacity: 0.5;
+  }
+  .btn-colorful-light:hover::before { opacity: 0.95; }
+
+  /* Variante "ghost" — bouton secondaire, transparent, même halo au hover */
+  .btn-colorful-ghost {
+    color: #1a0a14;
+    background: transparent;
+    border: 1px solid rgba(26, 10, 20, 0.2);
+  }
+  .btn-colorful-ghost::before {
+    background: linear-gradient(to right, #fbcfe8, #f472b6, #ec4899, #be185d);
+    opacity: 0;
+  }
+  .btn-colorful-ghost:hover { border-color: transparent; color: #fff; }
+  .btn-colorful-ghost:hover::before { opacity: 0.8; }
+
+  /* Tailles */
+  .btn-colorful-sm { padding: 0.5rem 1rem; font-size: 0.8125rem; }
+  .btn-colorful-lg { padding: 1rem 2rem; font-size: 0.9375rem; }
+</style>
+</head>
+<body class="scroll-smooth">
+
+<!-- ─────────── NAV (fixe au-dessus de tout le scroll) ─────────── -->
+<nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; backdrop-filter: blur(12px); background: rgba(10, 2, 8, 0.35); border-bottom: 1px solid rgba(249, 168, 212, 0.1);">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex justify-between items-center">
+    <a href="#" class="font-display text-xl font-medium tracking-tight text-white">[Nom Studio]</a>
+    <div class="hidden md:flex gap-10 text-sm text-white/75">
+      <a href="#demarche" class="hover:text-rose-200 transition-colors">Notre démarche</a>
+      <a href="#prestations" class="hover:text-rose-200 transition-colors">Prestations</a>
+      <a href="#realisations" class="hover:text-rose-200 transition-colors">Réalisations</a>
+      <a href="devis.html" class="hover:text-rose-200 transition-colors">Contact</a>
+    </div>
+    <a href="devis.html" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 9999px; background: rgba(236, 72, 153, 0.25); color: white; font-size: 0.875rem; font-weight: 500; border: 1px solid rgba(249, 168, 212, 0.35); text-decoration: none;">
+      <span>Devis gratuit</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 L11 3 M5 3 H11 V9"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- ═══ SCENE 1 : Hero sticky + cream Bannière + cream Problème ═══ -->
+<div class="scene">
+<!-- ─────────── HERO avec AURORA BACKGROUND (rose) ─────────── -->
+<section style="position: sticky; top: 0; overflow: hidden; background: #0a0208; min-height: 110vh; display: flex; align-items: center;">
+
+  <!-- Aurora layers (rose au lieu du violet/bleu original) -->
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
+    <!-- Base gradient layer -->
+    <div style="position: absolute; inset: 0; opacity: 0.7; background: linear-gradient(135deg, rgba(131, 24, 67, 0.55) 0%, rgba(190, 24, 93, 0.35) 50%, rgba(236, 72, 153, 0.4) 100%);"></div>
+    <!-- Wave 1 — rose vif -->
+    <div style="position: absolute; inset: 0; opacity: 0.6; background: radial-gradient(ellipse 800px 600px at 50% 20%, rgba(236, 72, 153, 0.45) 0%, transparent 50%); animation: aurora1 8s ease-in-out infinite alternate;"></div>
+    <!-- Wave 2 — fuschia profond -->
+    <div style="position: absolute; inset: 0; opacity: 0.5; background: radial-gradient(ellipse 600px 400px at 80% 30%, rgba(190, 24, 93, 0.55) 0%, transparent 50%); animation: aurora2 6s ease-in-out infinite alternate-reverse;"></div>
+    <!-- Wave 3 — rose pâle lumineux -->
+    <div style="position: absolute; inset: 0; opacity: 0.4; background: radial-gradient(ellipse 700px 500px at 20% 60%, rgba(249, 168, 212, 0.45) 0%, transparent 50%); animation: aurora3 10s ease-in-out infinite alternate;"></div>
+    <!-- Wave 4 — rose chaud -->
+    <div style="position: absolute; inset: 0; opacity: 0.35; background: radial-gradient(ellipse 900px 300px at 60% 80%, rgba(244, 114, 182, 0.4) 0%, transparent 50%); animation: aurora4 7s ease-in-out infinite alternate-reverse;"></div>
+    <!-- Overlay pour la profondeur -->
+    <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, transparent 40%, rgba(0, 0, 0, 0.15) 100%);"></div>
+  </div>
+
+  <!-- HERO animé (React island) -->
+  <div id="animated-hero-mount" style="position: relative; z-index: 10; width: 100%;"></div>
+
+</section>
+
+<!-- ─────────── 1.5 BANNIÈRE COLLABORATIONS (carousel auto-scroll) ─────────── -->
+<section class="lift-over-aurora border-b border-ink/10 py-16 md:py-20 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 mb-10 text-center">
+    <p class="kicker mb-3">Ils nous ont confié leurs murs</p>
+  </div>
+  <div class="logos-mask">
+    <div class="logos-track">
+      <!-- Liste originale -->
+      <span class="logo-item"><span class="dot"></span>Maison Lacroix</span>
+      <span class="logo-item"><span class="dot"></span>Studio Varenne</span>
+      <span class="logo-item"><span class="dot"></span>Atelier Brun</span>
+      <span class="logo-item"><span class="dot"></span>Galerie Odette</span>
+      <span class="logo-item"><span class="dot"></span>Hôtel Vermont</span>
+      <span class="logo-item"><span class="dot"></span>Villa Malesherbes</span>
+      <span class="logo-item"><span class="dot"></span>Revue d'Intérieurs</span>
+      <span class="logo-item"><span class="dot"></span>Architectes &amp; Cie</span>
+      <!-- Duplication pour la boucle fluide -->
+      <span class="logo-item"><span class="dot"></span>Maison Lacroix</span>
+      <span class="logo-item"><span class="dot"></span>Studio Varenne</span>
+      <span class="logo-item"><span class="dot"></span>Atelier Brun</span>
+      <span class="logo-item"><span class="dot"></span>Galerie Odette</span>
+      <span class="logo-item"><span class="dot"></span>Hôtel Vermont</span>
+      <span class="logo-item"><span class="dot"></span>Villa Malesherbes</span>
+      <span class="logo-item"><span class="dot"></span>Revue d'Intérieurs</span>
+      <span class="logo-item"><span class="dot"></span>Architectes &amp; Cie</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 3. PROBLÈME / EMPATHIE ─────────── -->
+<div class="cream-scroll">
+<section class="max-w-5xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <div class="kicker mb-8 text-center">Pourquoi nous consulter</div>
+  <h2 class="font-display text-4xl md:text-6xl leading-[1.02] text-center mb-16 tracking-tight">
+    Vous cherchez un artisan<br/>qui <span class="italic text-rose-700">comprend vraiment</span><br/>votre projet.
+  </h2>
+  <div class="grid md:grid-cols-2 gap-x-12 gap-y-8 max-w-4xl mx-auto">
+    <div class="flex gap-4">
+      <span class="text-rose-500 font-display text-2xl leading-none">×</span>
+      <p class="text-muted leading-relaxed">Devis opaques, impossibles à comparer, qui dérapent à l'exécution.</p>
+    </div>
+    <div class="flex gap-4">
+      <span class="text-rose-500 font-display text-2xl leading-none">×</span>
+      <p class="text-muted leading-relaxed">Artisans qui ne rappellent pas, qui arrivent en retard, qui repartent avant la fin.</p>
+    </div>
+    <div class="flex gap-4">
+      <span class="text-rose-500 font-display text-2xl leading-none">×</span>
+      <p class="text-muted leading-relaxed">Des finitions standards alors que vous vouliez une couleur sur mesure, une patine, un détail précis.</p>
+    </div>
+    <div class="flex gap-4">
+      <span class="text-rose-500 font-display text-2xl leading-none">×</span>
+      <p class="text-muted leading-relaxed">Un chantier sale, désorganisé, qui laisse des traces bien après la dernière couche.</p>
+    </div>
+  </div>
+  <p class="text-center mt-16 text-lg font-display italic text-ink/80 max-w-2xl mx-auto">
+    Nous travaillons à l'opposé de tout cela.
+  </p>
+</section>
+</div>
+
+</div>
+
+<!-- ═══ SCENE 2 : Démarche sticky + cream Prestations ═══ -->
+<div class="scene">
+<!-- ─────────── 4. SOLUTION — DÉMARCHE ─────────── -->
+<section id="demarche" class="overflow-hidden text-bg flex items-center" style="background: #0a0208; position: sticky; top: 0; min-height: 110vh;">
+
+  <!-- Aurora layers (même palette rose que le hero) -->
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
+    <div style="position: absolute; inset: 0; opacity: 0.7; background: linear-gradient(135deg, rgba(131, 24, 67, 0.55) 0%, rgba(190, 24, 93, 0.35) 50%, rgba(236, 72, 153, 0.4) 100%);"></div>
+    <div style="position: absolute; inset: 0; opacity: 0.6; background: radial-gradient(ellipse 800px 600px at 50% 20%, rgba(236, 72, 153, 0.45) 0%, transparent 50%); animation: aurora1 8s ease-in-out infinite alternate;"></div>
+    <div style="position: absolute; inset: 0; opacity: 0.5; background: radial-gradient(ellipse 600px 400px at 80% 30%, rgba(190, 24, 93, 0.55) 0%, transparent 50%); animation: aurora2 6s ease-in-out infinite alternate-reverse;"></div>
+    <div style="position: absolute; inset: 0; opacity: 0.4; background: radial-gradient(ellipse 700px 500px at 20% 60%, rgba(249, 168, 212, 0.45) 0%, transparent 50%); animation: aurora3 10s ease-in-out infinite alternate;"></div>
+    <div style="position: absolute; inset: 0; opacity: 0.35; background: radial-gradient(ellipse 900px 300px at 60% 80%, rgba(244, 114, 182, 0.4) 0%, transparent 50%); animation: aurora4 7s ease-in-out infinite alternate-reverse;"></div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, transparent 40%, rgba(0, 0, 0, 0.15) 100%);"></div>
+  </div>
+
+  <div class="max-w-7xl w-full mx-auto px-6 md:px-10 py-16 md:py-20 relative z-10">
+    <div class="kicker mb-6" style="color: #f472b6;">Notre démarche</div>
+    <h2 class="font-display text-4xl md:text-6xl leading-[1.02] tracking-tight mb-20 max-w-3xl">
+      Trois étapes.<br/>Zéro compromis sur le détail.
+    </h2>
+    <div class="grid md:grid-cols-3 gap-12">
+      <div>
+        <div class="font-display text-5xl text-rose-400 mb-6">01</div>
+        <h3 class="font-display text-2xl mb-4">Visite & conseil</h3>
+        <p class="text-bg/60 leading-relaxed text-sm">Rendez-vous chez vous, lecture de l'espace, choix des teintes et des finitions. Devis détaillé sous 48h, sans surprise.</p>
+      </div>
+      <div>
+        <div class="font-display text-5xl text-rose-400 mb-6">02</div>
+        <h3 class="font-display text-2xl mb-4">Chantier soigné</h3>
+        <p class="text-bg/60 leading-relaxed text-sm">Protection intégrale, préparation méticuleuse des supports, application en deux couches minimum. Nettoyage quotidien.</p>
+      </div>
+      <div>
+        <div class="font-display text-5xl text-rose-400 mb-6">03</div>
+        <h3 class="font-display text-2xl mb-4">Livraison & garantie</h3>
+        <p class="text-bg/60 leading-relaxed text-sm">Inspection commune, retouches incluses, garantie décennale. Nous restons joignables après la fin du chantier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 5. PRESTATIONS ─────────── -->
+<div class="lift-over-aurora">
+<section id="prestations" class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <div class="flex justify-between items-end flex-wrap gap-6 mb-16">
+    <div>
+      <div class="kicker mb-6">Prestations</div>
+      <h2 class="font-display text-4xl md:text-6xl leading-[1.02] tracking-tight">Six spécialités.</h2>
+    </div>
+    <p class="text-muted max-w-sm">Du simple rafraîchissement à la patine d'exception, nous intervenons sur chaque surface de votre intérieur.</p>
+  </div>
+  <div class="grid md:grid-cols-3 gap-5">
+
+    <!-- Card 1 — Peinture intérieure -->
+    <div class="realism-card-rose">
+      <div class="rc-glow-tr"></div>
+      <div class="rc-blob-bl"></div>
+      <div class="rc-inner">
+        <div class="aspect-[4/3] rounded-[14px] mb-4 bg-gradient-to-br from-rose-100 via-rose-50 to-rose-200 border border-rose-200/50"></div>
+        <h3 class="font-display text-lg mb-1.5">Peinture intérieure</h3>
+        <p class="text-muted text-xs leading-relaxed">Murs, plafonds, enduits. Finitions mat, velours, satin.</p>
+      </div>
+    </div>
+
+    <!-- Card 2 — Boiseries & moulures -->
+    <div class="realism-card-rose">
+      <div class="rc-glow-tr"></div>
+      <div class="rc-blob-bl"></div>
+      <div class="rc-inner">
+        <div class="aspect-[4/3] rounded-[14px] mb-4 bg-gradient-to-br from-rose-100 via-rose-50 to-rose-200 border border-rose-200/50"></div>
+        <h3 class="font-display text-lg mb-1.5">Boiseries & moulures</h3>
+        <p class="text-muted text-xs leading-relaxed">Portes, plinthes, corniches. Laques et patines.</p>
+      </div>
+    </div>
+
+    <!-- Card 3 — Patines -->
+    <div class="realism-card-rose">
+      <div class="rc-glow-tr"></div>
+      <div class="rc-blob-bl"></div>
+      <div class="rc-inner">
+        <div class="aspect-[4/3] rounded-[14px] mb-4 bg-gradient-to-br from-rose-100 via-rose-50 to-rose-200 border border-rose-200/50"></div>
+        <h3 class="font-display text-lg mb-1.5">Patines & effets</h3>
+        <p class="text-muted text-xs leading-relaxed">Chaux, stuc, béton ciré, tadelakt.</p>
+      </div>
+    </div>
+
+    <!-- Card 4 — Papier peint -->
+    <div class="realism-card-rose">
+      <div class="rc-glow-tr"></div>
+      <div class="rc-blob-bl"></div>
+      <div class="rc-inner">
+        <div class="aspect-[4/3] rounded-[14px] mb-4 bg-gradient-to-br from-rose-100 via-rose-50 to-rose-200 border border-rose-200/50"></div>
+        <h3 class="font-display text-lg mb-1.5">Papier peint</h3>
+        <p class="text-muted text-xs leading-relaxed">Panoramiques, tissus muraux, pose à plat.</p>
+      </div>
+    </div>
+
+    <!-- Card 5 — Façades -->
+    <div class="realism-card-rose">
+      <div class="rc-glow-tr"></div>
+      <div class="rc-blob-bl"></div>
+      <div class="rc-inner">
+        <div class="aspect-[4/3] rounded-[14px] mb-4 bg-gradient-to-br from-rose-100 via-rose-50 to-rose-200 border border-rose-200/50"></div>
+        <h3 class="font-display text-lg mb-1.5">Façades extérieures</h3>
+        <p class="text-muted text-xs leading-relaxed">Ravalement, peintures minérales, hydrofuges.</p>
+      </div>
+    </div>
+
+    <!-- Card 6 — Conseil couleur -->
+    <div class="realism-card-rose">
+      <div class="rc-glow-tr"></div>
+      <div class="rc-blob-bl"></div>
+      <div class="rc-inner">
+        <div class="aspect-[4/3] rounded-[14px] mb-4 bg-gradient-to-br from-rose-100 via-rose-50 to-rose-200 border border-rose-200/50"></div>
+        <h3 class="font-display text-lg mb-1.5">Conseil couleur</h3>
+        <p class="text-muted text-xs leading-relaxed">Accompagnement, cartes de teintes, essais in situ.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+</div>
+
+<!-- ═══ SCENE 3 : Réalisations sticky + cream À propos + cream FAQ ═══ -->
+<div class="scene">
+<!-- ─────────── 6. RÉALISATIONS (carousel circulaire 3D sur aurora rose) ─────────── -->
+<section id="realisations" class="overflow-hidden flex items-center" style="background: #0a0208; position: sticky; top: 0; min-height: 110vh;">
+
+  <!-- Aurora layers (même palette rose que le hero et la démarche) -->
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
+    <div style="position: absolute; inset: 0; opacity: 0.7; background: linear-gradient(135deg, rgba(131, 24, 67, 0.55) 0%, rgba(190, 24, 93, 0.35) 50%, rgba(236, 72, 153, 0.4) 100%);"></div>
+    <div style="position: absolute; inset: 0; opacity: 0.6; background: radial-gradient(ellipse 800px 600px at 50% 20%, rgba(236, 72, 153, 0.45) 0%, transparent 50%); animation: aurora1 8s ease-in-out infinite alternate;"></div>
+    <div style="position: absolute; inset: 0; opacity: 0.5; background: radial-gradient(ellipse 600px 400px at 80% 30%, rgba(190, 24, 93, 0.55) 0%, transparent 50%); animation: aurora2 6s ease-in-out infinite alternate-reverse;"></div>
+    <div style="position: absolute; inset: 0; opacity: 0.4; background: radial-gradient(ellipse 700px 500px at 20% 60%, rgba(249, 168, 212, 0.45) 0%, transparent 50%); animation: aurora3 10s ease-in-out infinite alternate;"></div>
+    <div style="position: absolute; inset: 0; opacity: 0.35; background: radial-gradient(ellipse 900px 300px at 60% 80%, rgba(244, 114, 182, 0.4) 0%, transparent 50%); animation: aurora4 7s ease-in-out infinite alternate-reverse;"></div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, transparent 40%, rgba(0, 0, 0, 0.15) 100%);"></div>
+  </div>
+
+  <div class="max-w-7xl w-full mx-auto px-6 md:px-10 py-16 md:py-20 relative z-10">
+    <div class="flex justify-between items-end flex-wrap gap-6 mb-12">
+      <div>
+        <div class="kicker mb-6" style="color: #f472b6;">Réalisations</div>
+        <h2 class="font-display text-4xl md:text-6xl leading-[1.02] tracking-tight text-white">Quelques projets<br/>récents.</h2>
+      </div>
+      <a href="#contact" class="text-sm underline underline-offset-4 decoration-rose-400 text-white/80 hover:text-rose-200 transition-colors">Voir le portfolio complet →</a>
+    </div>
+
+    <!-- Mount point pour le carousel React -->
+    <div id="realisations-mount"></div>
+  </div>
+</section>
+
+<!-- ─────────── 8. À PROPOS ─────────── -->
+<div class="lift-over-aurora">
+<section class="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+  <div class="grid md:grid-cols-12 gap-12 items-center">
+    <div class="md:col-span-5">
+      <div class="aspect-[4/5] bg-rose-100 rounded-sm flex items-center justify-center text-rose-700/40 italic text-sm">
+        [portrait du peintre]
+      </div>
+    </div>
+    <div class="md:col-span-7">
+      <div class="kicker mb-6">L'atelier</div>
+      <h2 class="font-display text-4xl md:text-6xl leading-[1.02] tracking-tight mb-8">
+        Un métier,<br/>une obsession.
+      </h2>
+      <p class="text-lg text-ink/80 leading-relaxed mb-6">
+        [Prénom] exerce la peinture décorative depuis 15 ans. Formé aux Compagnons du Devoir, passionné par les finitions traditionnelles — patines à la chaux, laques glacées, stuc vénitien.
+      </p>
+      <p class="text-muted leading-relaxed">
+        L'atelier intervient exclusivement chez les particuliers, souvent en collaboration avec des architectes d'intérieur. Chaque chantier est encadré personnellement, de la première visite à la dernière retouche.
+      </p>
+      <div class="mt-10 flex gap-10 flex-wrap">
+        <div>
+          <div class="font-display text-3xl text-rose-700">200+</div>
+          <div class="text-xs text-muted mt-1 tracking-widest uppercase">Chantiers livrés</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl text-rose-700">15</div>
+          <div class="text-xs text-muted mt-1 tracking-widest uppercase">Années d'exercice</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl text-rose-700">[N]</div>
+          <div class="text-xs text-muted mt-1 tracking-widest uppercase">Équipe dédiée</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ─────────── 9. FAQ ─────────── -->
+<div class="cream-scroll">
+<section class="bg-rose-50/40 border-y border-ink/10">
+  <div class="max-w-4xl mx-auto px-6 md:px-10 py-24 md:py-32">
+    <div class="kicker mb-6 text-center">Questions fréquentes</div>
+    <h2 class="font-display text-4xl md:text-5xl leading-[1.05] text-center mb-16 tracking-tight">Tout ce qu'il faut savoir<br/>avant de nous contacter.</h2>
+    <div class="divide-y divide-ink/10">
+      <details class="py-6 group">
+        <summary class="flex justify-between items-center cursor-pointer list-none">
+          <span class="font-display text-lg md:text-xl">Sous quel délai recevons-nous un devis ?</span>
+          <span class="text-rose-500 text-2xl group-open:rotate-45 transition-transform">+</span>
+        </summary>
+        <p class="mt-4 text-muted leading-relaxed">Après une visite sur place, vous recevez un devis détaillé sous 48h ouvrées. Il précise les surfaces, les produits, les finitions et la durée prévisionnelle du chantier.</p>
+      </details>
+      <details class="py-6 group">
+        <summary class="flex justify-between items-center cursor-pointer list-none">
+          <span class="font-display text-lg md:text-xl">Quelles marques de peinture utilisez-vous ?</span>
+          <span class="text-rose-500 text-2xl group-open:rotate-45 transition-transform">+</span>
+        </summary>
+        <p class="mt-4 text-muted leading-relaxed">Farrow &amp; Ball, Ressource, Tollens Signature, Little Greene, Argile. Nous conseillons selon le rendu recherché, la lumière et l'usage de la pièce.</p>
+      </details>
+      <details class="py-6 group">
+        <summary class="flex justify-between items-center cursor-pointer list-none">
+          <span class="font-display text-lg md:text-xl">Quels sont vos tarifs ?</span>
+          <span class="text-rose-500 text-2xl group-open:rotate-45 transition-transform">+</span>
+        </summary>
+        <p class="mt-4 text-muted leading-relaxed">Nos tarifs dépendent des surfaces, de l'état des supports et des finitions choisies. Chaque devis est calculé sur-mesure, sans forfait standardisé.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</div>
+
+</div>
+
+<!-- ─────────── 10. CTA FINAL → redirige vers la page devis ─────────── -->
+<div class="cream-scroll">
+<section id="contact" class="bg-ink text-bg">
+  <div class="max-w-4xl mx-auto px-6 md:px-10 py-20 md:py-28 text-center">
+    <div class="kicker mb-5" style="color: #f472b6;">Parlons de votre projet</div>
+    <h2 class="font-display text-3xl md:text-5xl leading-[1.08] tracking-tight mb-5">
+      Un espace à <span class="italic text-rose-400">transformer ?</span>
+    </h2>
+    <p class="text-bg/70 leading-relaxed max-w-lg mx-auto mb-10">
+      Quelques minutes pour décrire votre projet, une réponse sous 24h ouvrées. Sans engagement.
+    </p>
+    <a href="devis.html" style="display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.9rem 2rem; border-radius: 9999px; background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); color: white; font-size: 0.95rem; font-weight: 500; text-decoration: none; box-shadow: 0 15px 40px -8px rgba(236, 72, 153, 0.5); transition: transform 0.2s ease, box-shadow 0.3s ease;"
+      onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 20px 45px -8px rgba(236, 72, 153, 0.65)';"
+      onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 15px 40px -8px rgba(236, 72, 153, 0.5)';">
+      <span>Demander mon devis</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+</div>
+
+<!-- ─────────── FOOTER ─────────── -->
+<div class="cream-scroll">
+<footer class="bg-ink text-bg/50 border-t border-bg/10">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-8 flex flex-wrap gap-4 justify-between items-center text-xs">
+    <div class="font-display text-bg text-lg">[Nom Studio]</div>
+    <a href="#" class="hover:text-rose-400 transition-colors">Conditions générales</a>
+  </div>
+</footer>
+</div>
+
+<!-- ─────────── REACT ISLAND: Animated Hero (shadcn style) ─────────── -->
+<script type="module">
+import { createElement as h, useState, useEffect, useMemo } from 'https://esm.sh/react@18';
+import { createRoot } from 'https://esm.sh/react-dom@18/client';
+import { motion } from 'https://esm.sh/framer-motion@11?deps=react@18,react-dom@18';
+import htm from 'https://esm.sh/htm@3';
+
+const html = htm.bind(h);
+const M = motion;
+
+function AnimatedHero() {
+  const [index, setIndex] = useState(0);
+  const titles = useMemo(() => ['élégants', 'uniques', 'raffinés', 'lumineux', 'sur-mesure'], []);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setIndex((prev) => (prev === titles.length - 1 ? 0 : prev + 1));
+    }, 2200);
+    return () => clearTimeout(t);
+  }, [index, titles]);
+
+  return html`
+    <div className="w-full">
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
+        <div style=${{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: 'clamp(4rem, 12vh, 8rem)', paddingBottom: 'clamp(4rem, 12vh, 8rem)', alignItems: 'center', justifyContent: 'center' }}>
+
+          <!-- Badge -->
+          <a href="#realisations" style=${{
+            display: 'inline-flex', alignItems: 'center', gap: '0.75rem',
+            padding: '0.4rem 0.95rem', borderRadius: 9999,
+            background: 'rgba(255, 255, 255, 0.08)',
+            border: '1px solid rgba(249, 168, 212, 0.25)',
+            fontSize: 13, color: '#fbcfe8', fontWeight: 500,
+            textDecoration: 'none', transition: 'all 0.25s ease',
+            backdropFilter: 'blur(8px)',
+          }}
+          onMouseOver=${(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)'; }}
+          onMouseOut=${(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)'; }}>
+            <span>Nos dernières réalisations</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+
+          <!-- Titre animé -->
+          <div style=${{ display: 'flex', gap: '1rem', flexDirection: 'column', alignItems: 'center' }}>
+            <h1 style=${{
+              fontFamily: 'Fraunces, Georgia, serif',
+              fontSize: 'clamp(2.5rem, 7.5vw, 5.5rem)',
+              lineHeight: 0.95, letterSpacing: '-0.025em',
+              maxWidth: '52rem', textAlign: 'center',
+              fontWeight: 400, margin: 0, color: '#ffffff',
+            }}>
+              <span>Des intérieurs</span>
+              <span style=${{
+                position: 'relative',
+                display: 'flex',
+                width: '100%',
+                justifyContent: 'center',
+                overflow: 'hidden',
+                textAlign: 'center',
+                paddingBottom: '1rem',
+                paddingTop: '0.25rem',
+              }}>
+                ${'\u00A0'}
+                ${titles.map((title, i) => html`
+                  <${M.span}
+                    key=${i}
+                    style=${{
+                      position: 'absolute', fontWeight: 500, fontStyle: 'italic', color: '#fbcfe8',
+                    }}
+                    initial=${{ opacity: 0, y: -100 }}
+                    transition=${{ type: 'spring', stiffness: 50 }}
+                    animate=${
+                      index === i
+                        ? { y: 0, opacity: 1 }
+                        : { y: index > i ? -150 : 150, opacity: 0 }
+                    }
+                  >${title}<//>
+                `)}
+              </span>
+            </h1>
+
+            <p style=${{
+              fontSize: 'clamp(1rem, 1.4vw, 1.15rem)',
+              lineHeight: 1.7, letterSpacing: '-0.01em',
+              color: 'rgba(255, 255, 255, 0.75)',
+              maxWidth: '36rem', textAlign: 'center', margin: 0,
+            }}>
+              Studio de peinture décorative pour particuliers exigeants. Conseil couleur, finitions rares, exécution irréprochable.
+            </p>
+          </div>
+
+          <!-- CTAs -->
+          <div style=${{ display: 'flex', flexDirection: 'row', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <a href="tel:+33100000000" style=${{
+              display: 'inline-flex', alignItems: 'center', gap: '0.75rem',
+              padding: '0.75rem 1.5rem', borderRadius: 8,
+              border: '1px solid rgba(255, 255, 255, 0.25)', background: 'rgba(255, 255, 255, 0.05)',
+              color: '#ffffff', fontSize: 15, fontWeight: 500,
+              textDecoration: 'none', transition: 'all 0.2s',
+              backdropFilter: 'blur(8px)',
+            }}
+            onMouseOver=${(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.5)'; e.currentTarget.style.background = 'rgba(255,255,255,0.12)'; }}
+            onMouseOut=${(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.25)'; e.currentTarget.style.background = 'rgba(255,255,255,0.05)'; }}>
+              <span>Appeler l'atelier</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+            <a href="devis.html" style=${{
+              display: 'inline-flex', alignItems: 'center', gap: '0.75rem',
+              padding: '0.75rem 1.5rem', borderRadius: 8,
+              background: '#ec4899', color: '#ffffff', border: 'none',
+              fontSize: 15, fontWeight: 500,
+              textDecoration: 'none', transition: 'all 0.2s',
+              boxShadow: '0 10px 30px rgba(236, 72, 153, 0.35)',
+            }}
+            onMouseOver=${(e) => { e.currentTarget.style.background = '#be185d'; }}
+            onMouseOut=${(e) => { e.currentTarget.style.background = '#ec4899'; }}>
+              <span>Demander un devis</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+const mount = document.getElementById('animated-hero-mount');
+if (mount) createRoot(mount).render(h(AnimatedHero));
+</script>
+
+<!-- ─────────── REACT ISLAND: Circular Testimonials (shadcn) ─────────── -->
+<script type="module">
+import { createElement as h, useState, useEffect, useRef, useMemo, useCallback } from 'https://esm.sh/react@18';
+import { createRoot } from 'https://esm.sh/react-dom@18/client';
+import { motion, AnimatePresence } from 'https://esm.sh/framer-motion@11?deps=react@18,react-dom@18';
+import htm from 'https://esm.sh/htm@3';
+
+const html = htm.bind(h);
+const M = motion;
+
+// ── Données : 6 projets récents (intérieurs peints) ──
+const realisations = [
+  {
+    quote: "Restauration complète des moulures, stuc et ornements d'origine. Enduits à la chaux sur les murs, laque glacée sur les boiseries. Palette crème et rose poudré.",
+    name: "Appartement haussmannien",
+    designation: "Paris VIIe · 140 m² · 2024",
+    src: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1400&auto=format&fit=crop",
+  },
+  {
+    quote: "Peinture intégrale d'une maison de famille : mat velours sur les volumes du rez-de-chaussée, patines à l'éponge à l'étage, traitements spécifiques des portes anciennes.",
+    name: "Maison de ville",
+    designation: "Neuilly · 220 m² · 2024",
+    src: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1400&auto=format&fit=crop",
+  },
+  {
+    quote: "Rénovation contemporaine avec double hauteur : murs en béton ciré teinté rose, plafonds mats profonds, finitions laquées sur les menuiseries. Ambiance galerie.",
+    name: "Duplex contemporain",
+    designation: "Versailles · 180 m² · 2023",
+    src: "https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=1400&auto=format&fit=crop",
+  },
+  {
+    quote: "Chambre d'enfant sur-mesure : pose de papier peint panoramique, plinthes laquées rose poudré, ciel étoilé peint au pochoir sur le plafond. Émerveillement garanti.",
+    name: "Chambre enfant",
+    designation: "Boulogne · 22 m² · 2024",
+    src: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1400&auto=format&fit=crop",
+  },
+  {
+    quote: "Rénovation d'un salon classique avec cheminée en marbre conservée. Peinture mate haut de gamme, dorures à la feuille sur les corniches, mobilier intégré laqué.",
+    name: "Salon classique",
+    designation: "Saint-Cloud · 60 m² · 2023",
+    src: "https://images.unsplash.com/photo-1615874959474-d609969a20ed?q=80&w=1400&auto=format&fit=crop",
+  },
+  {
+    quote: "Chambre principale avec dressing intégré : tadelakt sur le mur de tête de lit en rose profond, plafond mat velours, laques blanches sur les placards.",
+    name: "Chambre principale",
+    designation: "Saint-Germain · 34 m² · 2024",
+    src: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1400&auto=format&fit=crop",
+  },
+];
+
+// ── Helper : gap responsive ──
+function calculateGap(width) {
+  const minW = 1024, maxW = 1456, minG = 60, maxG = 86;
+  if (width <= minW) return minG;
+  if (width >= maxW) return Math.max(minG, maxG + 0.06018 * (width - maxW));
+  return minG + (maxG - minG) * ((width - minW) / (maxW - minW));
+}
+
+function CircularTestimonials({ testimonials, autoplay = true }) {
+  const colors = {
+    name: '#ffffff',
+    designation: '#fbcfe8',
+    testimony: 'rgba(255, 255, 255, 0.88)',
+    arrowBg: '#ec4899',
+    arrowFg: '#ffffff',
+    arrowHoverBg: '#fbcfe8',
+  };
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [hoverPrev, setHoverPrev] = useState(false);
+  const [hoverNext, setHoverNext] = useState(false);
+  const [containerWidth, setContainerWidth] = useState(1200);
+
+  const imageRef = useRef(null);
+  const autoplayRef = useRef(null);
+
+  const length = testimonials.length;
+  const active = testimonials[activeIndex];
+
+  useEffect(() => {
+    const onResize = () => {
+      if (imageRef.current) setContainerWidth(imageRef.current.offsetWidth);
+    };
+    onResize();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
+    if (autoplay) {
+      autoplayRef.current = setInterval(() => {
+        setActiveIndex((prev) => (prev + 1) % length);
+      }, 5500);
+    }
+    return () => autoplayRef.current && clearInterval(autoplayRef.current);
+  }, [autoplay, length]);
+
+  const handleNext = useCallback(() => {
+    setActiveIndex((p) => (p + 1) % length);
+    if (autoplayRef.current) clearInterval(autoplayRef.current);
+  }, [length]);
+
+  const handlePrev = useCallback(() => {
+    setActiveIndex((p) => (p - 1 + length) % length);
+    if (autoplayRef.current) clearInterval(autoplayRef.current);
+  }, [length]);
+
+  function getImageStyle(i) {
+    const gap = calculateGap(containerWidth);
+    const stickUp = gap * 0.8;
+    const isActive = i === activeIndex;
+    const isLeft = (activeIndex - 1 + length) % length === i;
+    const isRight = (activeIndex + 1) % length === i;
+    const base = { position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', borderRadius: '1.5rem', boxShadow: '0 20px 50px rgba(26, 10, 20, 0.25)', transition: 'all 0.8s cubic-bezier(.4,2,.3,1)' };
+    if (isActive) return { ...base, zIndex: 3, opacity: 1, transform: 'translateX(0) translateY(0) scale(1) rotateY(0deg)' };
+    if (isLeft)   return { ...base, zIndex: 2, opacity: 1, transform: `translateX(-${gap}px) translateY(-${stickUp}px) scale(0.85) rotateY(15deg)` };
+    if (isRight)  return { ...base, zIndex: 2, opacity: 1, transform: `translateX(${gap}px) translateY(-${stickUp}px) scale(0.85) rotateY(-15deg)` };
+    return { ...base, zIndex: 1, opacity: 0, pointerEvents: 'none' };
+  }
+
+  return html`
+    <div style=${{ width: '100%', maxWidth: '64rem', margin: '0 auto', padding: '1rem' }}>
+      <div style=${{ display: 'grid', gap: '3rem', gridTemplateColumns: 'minmax(0, 1fr)', ...(typeof window !== 'undefined' && window.innerWidth >= 768 ? { gridTemplateColumns: '1fr 1fr', gap: '5rem' } : {}) }}
+           className="testimonial-grid">
+
+        <!-- Images 3D stack -->
+        <div ref=${imageRef} style=${{ position: 'relative', width: '100%', height: '24rem', perspective: '1000px' }}>
+          ${testimonials.map((t, i) => html`
+            <img key=${t.src} src=${t.src} alt=${t.name} style=${getImageStyle(i)} draggable=${false}/>
+          `)}
+        </div>
+
+        <!-- Texte animé -->
+        <div style=${{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <${AnimatePresence} mode="wait">
+            <${M.div}
+              key=${activeIndex}
+              initial=${{ opacity: 0, y: 20 }}
+              animate=${{ opacity: 1, y: 0 }}
+              exit=${{ opacity: 0, y: -20 }}
+              transition=${{ duration: 0.3, ease: 'easeInOut' }}
+            >
+              <h3 style=${{
+                fontFamily: 'Fraunces, Georgia, serif',
+                fontSize: '1.75rem',
+                fontWeight: 500,
+                color: colors.name,
+                marginBottom: '0.35rem',
+                letterSpacing: '-0.01em',
+              }}>${active.name}</h3>
+              <p style=${{
+                fontSize: '0.875rem',
+                color: colors.designation,
+                marginBottom: '2rem',
+                letterSpacing: '0.02em',
+              }}>${active.designation}</p>
+              <${M.p} style=${{
+                fontSize: '1.0625rem',
+                color: colors.testimony,
+                lineHeight: 1.7,
+              }}>
+                ${active.quote.split(' ').map((word, wi) => html`
+                  <${M.span}
+                    key=${wi}
+                    initial=${{ filter: 'blur(10px)', opacity: 0, y: 5 }}
+                    animate=${{ filter: 'blur(0px)', opacity: 1, y: 0 }}
+                    transition=${{ duration: 0.22, ease: 'easeInOut', delay: 0.025 * wi }}
+                    style=${{ display: 'inline-block' }}
+                  >${word}${'\u00A0'}<//>
+                `)}
+              <//>
+            <//>
+          <//>
+
+          <!-- Flèches -->
+          <div style=${{ display: 'flex', gap: '1rem', paddingTop: '2.5rem' }}>
+            <button
+              onClick=${handlePrev}
+              onMouseEnter=${() => setHoverPrev(true)}
+              onMouseLeave=${() => setHoverPrev(false)}
+              aria-label="Précédent"
+              style=${{
+                width: '2.7rem', height: '2.7rem', borderRadius: '50%',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                cursor: 'pointer', border: 'none',
+                backgroundColor: hoverPrev ? colors.arrowHoverBg : colors.arrowBg,
+                transition: 'background-color 0.25s ease',
+              }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke=${hoverPrev ? '#1a0a14' : colors.arrowFg} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+              </svg>
+            </button>
+            <button
+              onClick=${handleNext}
+              onMouseEnter=${() => setHoverNext(true)}
+              onMouseLeave=${() => setHoverNext(false)}
+              aria-label="Suivant"
+              style=${{
+                width: '2.7rem', height: '2.7rem', borderRadius: '50%',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                cursor: 'pointer', border: 'none',
+                backgroundColor: hoverNext ? colors.arrowHoverBg : colors.arrowBg,
+                transition: 'background-color 0.25s ease',
+              }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke=${hoverNext ? '#1a0a14' : colors.arrowFg} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+const realisationsMount = document.getElementById('realisations-mount');
+if (realisationsMount) createRoot(realisationsMount).render(h(CircularTestimonials, { testimonials: realisations, autoplay: true }));
+</script>
+
+
+</body>
+</html>
